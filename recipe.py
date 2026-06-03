@@ -66,3 +66,38 @@ class Recipe:
         def __str__(self) -> str:
             ingr = "\n".join([f" - {i}" for i in self.ingredients])
             return f"Recipe: {self.title}\nIngredients:\n{ingr}"
+
+class ShoppingList:
+    def __init__(self):
+        self._items = []
+
+    def add_recipe(self, recipe: Recipe, portions: float):
+        if not isinstance(portions, (int, float)) or portions <= 0:
+            raise ValueError("Portions must be positive")
+        scaled_rec = recipe.scale(portions)
+        for ingr in scaled_rec.ingredients:
+            self._items.append((ingr, recipe.title))
+
+    def remove_recipe(self, title: str):
+        self._items.remove(item for item in self._items if item[1] != title)
+
+    def get_list(self) -> list:
+        total = {}
+        for ingr, _ in self._items:
+            key = (ingr.name, ingr.unit)
+            if key in total:
+                total[key] += ingr.quantity
+            else:
+                total[key] = ingr.quantity
+        res = [
+            Ingredient(name, quantity, unit)
+            for (name, quantity), unit in total.items()
+        ]
+        res.sort(key=lambda x: x.name)
+        return res
+    def __add__(self, other):
+        if not isinstance(other, ShoppingList):
+            raise TypeError("Can only add ShoppingList")
+        comb = ShoppingList()
+        comb._items = self._items.copy() + other._items.copy()
+        return comb

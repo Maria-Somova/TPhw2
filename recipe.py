@@ -38,31 +38,31 @@ class Recipe:
             for ingredient in ingredients:
                 self.add_ingredient(ingredient)
 
-        def add_ingredient(self, ingredient: Ingredient):
-            for ingr in self.ingredients:
-                if ingr == ingredient:
-                    ingr.quantity += ingredient.quantity
-                    return
-            self.ingredients.append(ingredient)
+    def add_ingredient(self, ingredient: Ingredient):
+        for ingr in self.ingredients:
+            if ingr == ingredient:
+                ingr.quantity += ingredient.quantity
+                return
+        self.ingredients.append(ingredient)
 
-            @staticmethod
-            def is_valid_ratio(ratio) -> bool:
-                if isinstance(ratio, (int, float) and not isinstance(ratio, bool)):
-                    return ratio > 0
-                return False
+        @staticmethod
+        def is_valid_ratio(ratio) -> bool:
+            if isinstance(ratio, (int, float) and not isinstance(ratio, bool)):
+                return ratio > 0
+            return False
 
-            def scale(self, ratio: float):
-                if not self.is_valid_ratio(ratio):
-                    raise ValueError("Invalid ratio")
-                scaled_ing = [
-                    Ingredient(ingr.name, ingr.quantity * ratio, ingr.unit)
-                    for ingr in self.ingredients
-                ]
-                return self.__class__(self.title, scaled_ing)
+        def scale(self, ratio: float):
+            if not self.is_valid_ratio(ratio):
+                raise ValueError("Invalid ratio")
+            scaled_ing = [
+                Ingredient(ingr.name, ingr.quantity * ratio, ingr.unit)
+                for ingr in self.ingredients
+            ]
+            return self.__class__(self.title, scaled_ing)
 
-            def __len__(self) -> int:
-                return len(self.ingredients)
+        def __len__(self) -> int:
+            return len(self.ingredients)
 
-            def __str__(self) -> str:
-                ingr = "\n".join([f" - {i}" for i in self.ingredients])
-                return f"Recipe: {self.title}\nIngredients:\n{ingr}"
+        def __str__(self) -> str:
+            ingr = "\n".join([f" - {i}" for i in self.ingredients])
+            return f"Recipe: {self.title}\nIngredients:\n{ingr}"

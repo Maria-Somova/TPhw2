@@ -101,3 +101,21 @@ class ShoppingList:
         comb = ShoppingList()
         comb._items = self._items.copy() + other._items.copy()
         return comb
+
+class DietaryRecipe(Recipe):
+    def __init__(self, title: str, diet_type: str, ingredients: list = None):
+        self.diet_type = diet_type
+        super().__init__(title, ingredients)
+
+    def scale(self, ratio: float):
+        if not self.is_valid_ratio(ratio):
+            raise ValueError("Invalid ratio")
+        scaled_ingr = [
+            Ingredient(ingr.name, ingr.quantity * ratio, ingr.unit)
+            for ingr in self.ingredients
+        ]
+        return DietaryRecipe(self.title, self.diet_type, scaled_ingr)
+
+    def __str__(self) -> str:
+        parent = super().__str__()
+        return parent.replace("Recipe", f"{self.diet_type} Recipe:")

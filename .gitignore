@@ -1,0 +1,20 @@
+# --- Среда разработки PyCharm / JetBrains ---
+.idea/
+
+# --- Виртуальные окружения Python ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Кэш Python (байт-код) ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Кэш тестов (pytest) ---
+.pytest_cache/
+
+# --- Логи и локальные переменные (если появятся) ---
+*.log
+.env

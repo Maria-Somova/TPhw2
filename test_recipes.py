@@ -47,3 +47,34 @@ def test_recipe_len():
     recipe = Recipe("food", [Ingredient("flour", 500.0, "g")])
     assert len(recipe) == 1
 
+def test_shopping_add():
+    s = ShoppingList()
+    recipe = Recipe("food", [Ingredient("flour", 500.0, "g")])
+    s.add_recipe(recipe, 2)
+    assert len(s) == 2
+
+def test_shopping_error():
+    s = ShoppingList()
+    recipe = Recipe("food")
+    with pytest.raises(ValueError, match="Invalid ingredient"):
+        s.add_recipe(recipe, 0)
+
+def test_shopping_remove():
+    s = ShoppingList()
+    r1 = Recipe("food1", [Ingredient("flour1", 500.0, "g")])
+    r2 = Recipe("food2", [Ingredient("flour2", 300.0, "g")])
+    s.add_recipe(r1, 1)
+    s.add_recipe(r2, 1)
+    s.remove_recipe("food1")
+    assert len(s) == 1
+
+def test_shopping_sort():
+    s = ShoppingList()
+    r1 = Recipe("food2", [Ingredient("flour2", 500.0, "g")])
+    r2 = Recipe("food1", [Ingredient("flour1", 300.0, "g")])
+    s.add_recipe(r1, 1)
+    s.add_recipe(r2, 1)
+    res = s.get_list()
+    assert len(res) == 2
+    assert res[0].ingredients[0].name == "flour1"
+
